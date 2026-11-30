@@ -268,8 +268,12 @@ def test_write_report_data_nested():
 # ============================================================
 # TEST WRITE REPORT DATA - SECURITY RISK SUMMARY
 # ============================================================
-# Verifies that High and Medium risk counts are displayed
-# correctly before the individual network findings.
+# Verifies that:
+#
+# - High and Medium risk counts are displayed.
+# - Individual network findings show their risk levels.
+# - Categories and binding types are displayed separately.
+# - Address, port, process and recommendation are preserved.
 # ============================================================
 
 def test_write_report_data_security_risk_summary():
@@ -278,11 +282,11 @@ def test_write_report_data_security_risk_summary():
 
         "Network Exposed Port Findings": [
 
-            "Elevated review: [Risk: High] Remote Desktop Protocol",
+            "Elevated review: [Risk: High] Remote Desktop Protocol [Category: Remote Access] [Binding: Wildcard] (Address: 0.0.0.0; Port: 3389; Process: svchost.exe) - Check whether remote access is required.",
 
-            "Review: [Risk: Medium] Alternative HTTP service",
+            "Review: [Risk: Medium] Alternative HTTP service [Category: Web Service] [Binding: Specific Interface] (Address: 192.168.1.10; Port: 8080; Process: TestProcess) - Check whether this service is required.",
 
-            "Elevated review: [Risk: High] VNC"
+            "Elevated review: [Risk: High] VNC [Category: Remote Access] [Binding: Loopback] (Address: 127.0.0.1; Port: 5900; Process: vncserver.exe) - Check whether VNC is required."
 
         ]
 
@@ -303,9 +307,31 @@ def test_write_report_data_security_risk_summary():
     output = report.getvalue()
 
 
+    # --------------------------------------------------------
+    # VERIFY SECURITY RISK SUMMARY
+    # --------------------------------------------------------
+
     assert "Security Risk Summary:" in output
     assert "High Risk: 2" in output
     assert "Medium Risk: 1" in output
+
+
+    # --------------------------------------------------------
+    # VERIFY INDIVIDUAL FINDING DETAILS
+    # --------------------------------------------------------
+
+    assert "Risk Level: High" in output
+    assert "Risk Level: Medium" in output
+
+    assert "Service: Remote Desktop Protocol" in output
+    assert "Category: Remote Access" in output
+    assert "Binding Type: Wildcard" in output
+
+    assert "Address: 0.0.0.0" in output
+    assert "Port: 3389" in output
+    assert "Process: svchost.exe" in output
+
+    assert "Check whether remote access is required." in output
 
 
 # ============================================================

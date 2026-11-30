@@ -233,8 +233,28 @@ def write_report_data(
                             1
                         )
 
+                        risk_level, details = details.split(
+                            "] ",
+                            1
+                        )
+
+                        risk_level = risk_level.replace(
+                            "[Risk: ",
+                            ""
+                        )
+
                         service_name, details = details.split(
-                            " (Address: ",
+                            " [Category: ",
+                            1
+                        )
+
+                        category, details = details.split(
+                            "] [Binding: ",
+                            1
+                        )
+
+                        binding_type, details = details.split(
+                            "] (Address: ",
                             1
                         )
 
@@ -279,7 +299,19 @@ def write_report_data(
                     )
 
                     report.write(
+                        f"     Risk Level: {risk_level}\n"
+                    )
+
+                    report.write(
                         f"     Service: {service_name}\n"
+                    )
+
+                    report.write(
+                        f"     Category: {category}\n"
+                    )
+
+                    report.write(
+                        f"     Binding Type: {binding_type}\n"
                     )
 
                     report.write(
@@ -292,7 +324,7 @@ def write_report_data(
 
                     report.write(
                         f"     Process: {process_name}\n"
-                    )
+                    )   
 
                     report.write(
                         f"     Recommendation: {recommendation}\n"
