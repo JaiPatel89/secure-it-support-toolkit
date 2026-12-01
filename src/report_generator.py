@@ -153,17 +153,8 @@ def write_report_data(
     level=0
 ):
 
-
     # ========================================================
     # DICTIONARY
-    # ========================================================
-    # Dictionaries contain labelled information.
-    #
-    # Examples:
-    #
-    # "Firewall": "Active"
-    #
-    # "Overall System Health": "Warning"
     # ========================================================
 
     if isinstance(
@@ -173,14 +164,8 @@ def write_report_data(
 
         for key, value in information.items():
 
-
             # ------------------------------------------------
             # FORMAT NETWORK EXPOSED PORT FINDINGS
-            # ------------------------------------------------
-            # Give each network-bound listener a numbered entry.
-            #
-            # Display the priority, service, address, port,
-            # process and recommendation on separate lines.
             # ------------------------------------------------
 
             if (
@@ -197,25 +182,54 @@ def write_report_data(
                 # ------------------------------------------------
                 # Count the High and Medium risk findings before
                 # displaying the individual findings.
+                #
+                # Calculate the percentage of each risk level so
+                # the report gives a clearer overview.
                 # ------------------------------------------------
 
                 risk_counts = count_security_risks(
                     value
                 )
 
+                total_findings = (
+                    risk_counts["High"]
+                    + risk_counts["Medium"]
+                )
 
-                report.write(  
+                if total_findings > 0:
+
+                    high_percentage = (
+                        risk_counts["High"]
+                        / total_findings
+                    ) * 100
+
+                    medium_percentage = (
+                        risk_counts["Medium"]
+                        / total_findings
+                    ) * 100
+
+                else:
+
+                    high_percentage = 0
+                    medium_percentage = 0
+
+                report.write(
                     "\n  Security Risk Summary:\n"
                 )
 
                 report.write(
-                    f"    High Risk: {risk_counts['High']}\n"
+                    f"    High Risk: {risk_counts['High']} "
+                    f"({high_percentage:.1f}%)\n"
                 )
 
-
                 report.write(
-                    f"    Medium Risk: {risk_counts['Medium']}\n"
-                    )
+                    f"    Medium Risk: {risk_counts['Medium']} "
+                    f"({medium_percentage:.1f}%)\n"
+                )
+
+                # ------------------------------------------------
+                # INDIVIDUAL NETWORK FINDINGS
+                # ------------------------------------------------
 
                 for index, finding in enumerate(
                     value,
@@ -273,7 +287,6 @@ def write_report_data(
                             1
                         )
 
-
                     # ----------------------------------------
                     # HANDLE UNEXPECTED FINDING FORMATS
                     # ----------------------------------------
@@ -288,7 +301,6 @@ def write_report_data(
                         )
 
                         continue
-
 
                     # ----------------------------------------
                     # WRITE FORMATTED FINDING
@@ -324,12 +336,11 @@ def write_report_data(
 
                     report.write(
                         f"     Process: {process_name}\n"
-                    )   
+                    )
 
                     report.write(
                         f"     Recommendation: {recommendation}\n"
                     )
-
 
                 report.write(
                     "\n"
@@ -337,13 +348,8 @@ def write_report_data(
 
                 continue
 
-
             # ------------------------------------------------
             # NESTED DICTIONARY OR LIST
-            # ------------------------------------------------
-            # If a value contains another dictionary or list,
-            # write the key as a heading and recursively process
-            # the contents.
             # ------------------------------------------------
 
             if isinstance(
@@ -355,11 +361,6 @@ def write_report_data(
                     f"{key}:\n"
                 )
 
-
-                # ------------------------------------------------
-                # Add an underline for dictionary sections.
-                # ------------------------------------------------
-
                 if isinstance(
                     value,
                     dict
@@ -370,23 +371,18 @@ def write_report_data(
                         + "\n"
                     )
 
-
                 write_report_data(
                     report,
                     value,
                     level + 1
                 )
 
-
                 report.write(
                     "\n"
                 )
 
-
             # ------------------------------------------------
             # NORMAL DICTIONARY VALUE
-            # ------------------------------------------------
-            # Handles simple key/value information.
             # ------------------------------------------------
 
             else:
@@ -396,23 +392,13 @@ def write_report_data(
                     value
                 )
 
-
                 report.write(
                     f"{key}: "
                     f"{formatted_value}\n"
                 )
 
-
     # ========================================================
     # LIST
-    # ========================================================
-    # Lists are used by modules such as:
-    #
-    # - Disk Usage
-    # - Process Monitor
-    # - Listening Ports
-    #
-    # Each item in the list is processed individually.
     # ========================================================
 
     elif isinstance(
@@ -421,21 +407,6 @@ def write_report_data(
     ):
 
         for item in information:
-
-
-            # ------------------------------------------------
-            # LIST CONTAINING A DICTIONARY
-            # ------------------------------------------------
-            # Example:
-            #
-            # [
-            #     {
-            #         "Mount Point": "C:",
-            #         "Usage": 46.5,
-            #         "Status": "Healthy"
-            #     }
-            # ]
-            # ------------------------------------------------
 
             if isinstance(
                 item,
@@ -448,15 +419,9 @@ def write_report_data(
                     level + 1
                 )
 
-
                 report.write(
                     "\n"
                 )
-
-
-            # ------------------------------------------------
-            # LIST CONTAINING A NORMAL VALUE
-            # ------------------------------------------------
 
             else:
 
@@ -464,11 +429,8 @@ def write_report_data(
                     f"{item}\n"
                 )
 
-
     # ========================================================
     # NORMAL VALUE
-    # ========================================================
-    # Handles strings, numbers and other simple values.
     # ========================================================
 
     else:
