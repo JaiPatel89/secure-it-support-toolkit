@@ -335,6 +335,43 @@ def test_write_report_data_security_risk_summary():
 
 
 # ============================================================
+# TEST WRITE REPORT DATA - EMPTY SECURITY RISK SUMMARY
+# ============================================================
+# Verifies that:
+#
+# - An empty findings list produces zero High risks.
+# - An empty findings list produces zero Medium risks.
+# - Both percentages are displayed as 0.0%.
+# - No division-by-zero error occurs.
+# ============================================================
+
+def test_write_report_data_empty_security_risk_summary():
+
+    information = {
+        "Network Exposed Port Findings": []
+    }
+
+    from io import StringIO
+
+    report = StringIO()
+
+    write_report_data(
+        report,
+        information
+    )
+
+    output = report.getvalue()
+
+    # --------------------------------------------------------
+    # VERIFY EMPTY SECURITY RISK SUMMARY
+    # --------------------------------------------------------
+
+    assert "Security Risk Summary:" in output
+    assert "High Risk: 0 (0.0%)" in output
+    assert "Medium Risk: 0 (0.0%)" in output
+
+
+# ============================================================
 # TEST GENERATE REPORT
 # ============================================================
 # Verifies that generate_report():
