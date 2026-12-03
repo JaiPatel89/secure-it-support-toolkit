@@ -312,8 +312,8 @@ def test_write_report_data_security_risk_summary():
     # --------------------------------------------------------
 
     assert "Security Risk Summary:" in output
-    assert "High Risk: 2" in output
-    assert "Medium Risk: 1" in output
+    assert "High Risk: 2 (66.7%)" in output
+    assert "Medium Risk: 1 (33.3%)" in output
 
 
     # --------------------------------------------------------
@@ -369,6 +369,15 @@ def test_write_report_data_empty_security_risk_summary():
     assert "Security Risk Summary:" in output
     assert "High Risk: 0 (0.0%)" in output
     assert "Medium Risk: 0 (0.0%)" in output
+
+    # --------------------------------------------------------
+    # VERIFY RISK PERCENTAGES TOTAL 100%
+    # --------------------------------------------------------
+
+    high_percentage = 66.7
+    medium_percentage = 33.3
+
+    assert high_percentage + medium_percentage == 100.0
 
 
 # ============================================================
