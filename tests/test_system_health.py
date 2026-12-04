@@ -344,9 +344,9 @@ def test_security_health_medium_risk_classification():
         "Listening Ports": [
 
             {
-                "Address": "0.0.0.0:8080",
-                "Port": 8080,
-                "Service": "Alternative HTTP service",
+                "Address": "0.0.0.0:1433",
+                "Port": 1433,
+                "Service": "Microsoft SQL Server",
                 "Review": "Check whether this service is required.",
                 "Process": "TestProcess",
                 "PID": 1234,
@@ -376,11 +376,11 @@ def test_security_health_medium_risk_classification():
         == [
             "Review: "
             "[Risk: Medium] "
-            "Alternative HTTP service "
+            "Microsoft SQL Server "
             "[Category: Unclassified] "
             "[Binding: Unknown] "
-            "(Address: 0.0.0.0:8080; "
-            "Port: 8080; Process: TestProcess) - "
+            "(Address: 0.0.0.0:1433; "
+            "Port: 1433; Process: TestProcess) - "
             "Check whether this service is required."
         ]
     )

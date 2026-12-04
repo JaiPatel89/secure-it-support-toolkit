@@ -430,11 +430,15 @@ def check_security_health(security_information):
 
 
             # ------------------------------------------------
-            # PRIORITISE REMOTE ACCESS SERVICES
+            # PRIORITISE NETWORK SERVICES
             # ------------------------------------------------
-            # RDP and VNC provide remote-access functionality.
-            # Flag them for closer review without assuming that
-            # their presence confirms a security weakness.
+            # RDP and VNC provide remote-access functionality
+            # and require elevated review.
+            #
+            # Alternative HTTP services receive a lower risk
+            # classification for further investigation.
+            #
+            # Other network services retain Medium risk.
             # ------------------------------------------------
 
             if port_number in [3389, 5900]:
@@ -442,6 +446,10 @@ def check_security_health(security_information):
                 finding_priority = "Elevated review"
                 risk_level = "High"
 
+            elif port_number == 8080:
+
+                finding_priority = "Routine review"
+                risk_level = "Low"
 
             else:
 
