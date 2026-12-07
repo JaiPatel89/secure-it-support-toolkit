@@ -386,6 +386,63 @@ def test_security_health_medium_risk_classification():
     )
 
 
+# ============================================================
+# TEST LOW RISK CLASSIFICATION FOR NETWORK PORTS
+# ============================================================
+# Verifies that alternative HTTP services receive a Low
+# risk classification and Routine review priority.
+# ============================================================
+
+def test_security_health_low_risk_classification():
+
+    security_information = {
+
+        "Administrator Privileges": "No",
+
+        "Listening Ports": [
+
+            {
+                "Address": "0.0.0.0:8080",
+                "Port": 8080,
+                "Service": "Alternative HTTP service",
+                "Review": "Check whether this service is required.",
+                "Process": "TestProcess",
+                "PID": 1234,
+                "Exposure": "Network"
+            }
+
+        ]
+
+    }
+
+
+    # ========================================================
+    # RUN SECURITY HEALTH CHECK
+    # ========================================================
+
+    result = check_security_health(
+        security_information
+    )
+
+
+    # ========================================================
+    # VERIFY LOW RISK CLASSIFICATION
+    # ========================================================
+
+    assert (
+        result["Network Exposed Port Findings"]
+        == [
+            "Routine review: "
+            "[Risk: Low] "
+            "Alternative HTTP service "
+            "[Category: Unclassified] "
+            "[Binding: Unknown] "
+            "(Address: 0.0.0.0:8080; "
+            "Port: 8080; Process: TestProcess) - "
+            "Check whether this service is required."
+        ]
+    )
+
 
 # ============================================================
 # TEST SECURITY HEALTH - NO EXPOSED PORTS
