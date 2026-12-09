@@ -99,7 +99,7 @@ def test_format_value_normal_value():
 # ============================================================
 # TEST COUNT SECURITY RISKS
 # ============================================================
-# Verifies that High and Medium risk findings are counted
+# Verifies that High, Medium and Low risk findings are counted
 # correctly.
 # ============================================================
 
@@ -113,7 +113,9 @@ def test_count_security_risks():
 
         "Elevated review: [Risk: High] VNC",
 
-        "Review: [Risk: Medium] SSH"
+        "Review: [Risk: Medium] SSH",
+
+        "Routine review: [Risk: Low] Alternative HTTP service"
 
     ]
 
@@ -125,7 +127,8 @@ def test_count_security_risks():
 
     assert result == {
         "High": 2,
-        "Medium": 2
+        "Medium": 2,
+        "Low": 1
     }
 
 

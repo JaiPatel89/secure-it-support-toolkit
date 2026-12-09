@@ -91,7 +91,7 @@ def format_value(key, value):
 # ============================================================
 # COUNT SECURITY RISK LEVELS
 # ============================================================
-# Counts High and Medium risk findings from the security
+# Counts High, Medium and Low risk findings from the security
 # information collected by the diagnostic modules.
 #
 # This will allow the report generator to provide a quick
@@ -102,7 +102,8 @@ def count_security_risks(findings):
 
     risk_counts = {
         "High": 0,
-        "Medium": 0
+        "Medium": 0,
+        "Low": 0
     }
 
 
@@ -120,6 +121,11 @@ def count_security_risks(findings):
         elif "[Risk: Medium]" in finding:
 
             risk_counts["Medium"] += 1
+
+
+        elif "[Risk: Low]" in finding:
+
+            risk_counts["Low"] += 1
 
 
     return risk_counts
