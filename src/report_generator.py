@@ -186,8 +186,8 @@ def write_report_data(
                 # ------------------------------------------------
                 # SECURITY RISK SUMMARY
                 # ------------------------------------------------
-                # Count the High and Medium risk findings before
-                # displaying the individual findings.
+                # Count the High, Medium and Low risk findings
+                # before displaying the individual findings.
                 #
                 # Calculate the percentage of each risk level so
                 # the report gives a clearer overview.
@@ -200,6 +200,7 @@ def write_report_data(
                 total_findings = (
                     risk_counts["High"]
                     + risk_counts["Medium"]
+                    + risk_counts["Low"]
                 )
 
                 if total_findings > 0:
@@ -214,10 +215,16 @@ def write_report_data(
                         / total_findings
                     ) * 100
 
+                    low_percentage = (
+                        risk_counts["Low"]
+                        / total_findings
+                    ) * 100
+
                 else:
 
                     high_percentage = 0
                     medium_percentage = 0
+                    low_percentage = 0
 
                 report.write(
                     "\n  Security Risk Summary:\n"
@@ -231,6 +238,11 @@ def write_report_data(
                 report.write(
                     f"    Medium Risk: {risk_counts['Medium']} "
                     f"({medium_percentage:.1f}%)\n"
+                )
+
+                report.write(
+                    f"    Low Risk: {risk_counts['Low']} "
+                    f"({low_percentage:.1f}%)\n"
                 )
 
                 # ------------------------------------------------

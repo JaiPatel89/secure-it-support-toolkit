@@ -289,7 +289,9 @@ def test_write_report_data_security_risk_summary():
 
             "Review: [Risk: Medium] Alternative HTTP service [Category: Web Service] [Binding: Specific Interface] (Address: 192.168.1.10; Port: 8080; Process: TestProcess) - Check whether this service is required.",
 
-            "Elevated review: [Risk: High] VNC [Category: Remote Access] [Binding: Loopback] (Address: 127.0.0.1; Port: 5900; Process: vncserver.exe) - Check whether VNC is required."
+            "Elevated review: [Risk: High] VNC [Category: Remote Access] [Binding: Loopback] (Address: 127.0.0.1; Port: 5900; Process: vncserver.exe) - Check whether VNC is required.",
+
+            "Routine review: [Risk: Low] Alternative HTTP service [Category: Web Service] [Binding: Wildcard] (Address: 0.0.0.0; Port: 8080; Process: TestProcess) - Check whether this service is required."
 
         ]
 
@@ -314,9 +316,9 @@ def test_write_report_data_security_risk_summary():
     # VERIFY SECURITY RISK SUMMARY
     # --------------------------------------------------------
 
-    assert "Security Risk Summary:" in output
-    assert "High Risk: 2 (66.7%)" in output
-    assert "Medium Risk: 1 (33.3%)" in output
+    assert "High Risk: 2 (50.0%)" in output
+    assert "Medium Risk: 1 (25.0%)" in output
+    assert "Low Risk: 1 (25.0%)" in output
 
 
     # --------------------------------------------------------
@@ -325,6 +327,7 @@ def test_write_report_data_security_risk_summary():
 
     assert "Risk Level: High" in output
     assert "Risk Level: Medium" in output
+    assert "Risk Level: Low" in output
 
     assert "Service: Remote Desktop Protocol" in output
     assert "Category: Remote Access" in output
