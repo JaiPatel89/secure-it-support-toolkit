@@ -347,7 +347,8 @@ def test_write_report_data_security_risk_summary():
 #
 # - An empty findings list produces zero High risks.
 # - An empty findings list produces zero Medium risks.
-# - Both percentages are displayed as 0.0%.
+# - An empty findings list produces zero Low risks.
+# - All percentages are displayed as 0.0%.
 # - No division-by-zero error occurs.
 # ============================================================
 
@@ -375,15 +376,7 @@ def test_write_report_data_empty_security_risk_summary():
     assert "Security Risk Summary:" in output
     assert "High Risk: 0 (0.0%)" in output
     assert "Medium Risk: 0 (0.0%)" in output
-
-    # --------------------------------------------------------
-    # VERIFY RISK PERCENTAGES TOTAL 100%
-    # --------------------------------------------------------
-
-    high_percentage = 66.7
-    medium_percentage = 33.3
-
-    assert high_percentage + medium_percentage == 100.0
+    assert "Low Risk: 0 (0.0%)" in output
 
 
 # ============================================================
