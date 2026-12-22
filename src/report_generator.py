@@ -231,6 +231,11 @@ def write_report_data(
                 )
 
                 report.write(
+                    f"    Total Findings: {total_findings}\n"
+                )
+
+
+                report.write(
                     f"    High Risk: {risk_counts['High']} "
                     f"({high_percentage:.1f}%)\n"
                 )

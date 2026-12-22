@@ -319,6 +319,7 @@ def test_write_report_data_security_risk_summary():
     assert "High Risk: 2 (50.0%)" in output
     assert "Medium Risk: 1 (25.0%)" in output
     assert "Low Risk: 1 (25.0%)" in output
+    assert "Total Findings: 4" in output
 
 
     # --------------------------------------------------------
