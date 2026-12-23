@@ -226,6 +226,26 @@ def write_report_data(
                     medium_percentage = 0
                     low_percentage = 0
 
+
+                # ========================================================
+                # CALCULATE RISK DISTRIBUTION BARS
+                # ========================================================
+                # Convert each risk percentage into a bar length.
+                # Each bar represents a maximum of 20 characters.
+                # ========================================================
+
+                high_bar = "#" * round(
+                    high_percentage / 5
+                )
+
+                medium_bar = "#" * round(
+                    medium_percentage / 5
+                )
+
+                low_bar = "#" * round(
+                    low_percentage / 5
+                )
+
                 report.write(
                     "\n  Security Risk Summary:\n"
                 )
@@ -248,6 +268,25 @@ def write_report_data(
                 report.write(
                     f"    Low Risk: {risk_counts['Low']} "
                     f"({low_percentage:.1f}%)\n"
+                )
+
+                report.write(
+                    "\n  Risk Distribution:\n"
+                )
+
+                report.write(
+                    f"    High:   [{high_bar:<20}] "
+                    f"{high_percentage:.1f}%\n"
+                )
+
+                report.write(
+                    f"    Medium: [{medium_bar:<20}] "
+                    f"{medium_percentage:.1f}%\n"
+                )
+
+                report.write(
+                    f"    Low:    [{low_bar:<20}] "
+                    f"{low_percentage:.1f}%\n"
                 )
 
                 # ------------------------------------------------

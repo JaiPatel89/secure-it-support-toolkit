@@ -340,6 +340,15 @@ def test_write_report_data_security_risk_summary():
 
     assert "Check whether remote access is required." in output
 
+    # --------------------------------------------------------
+    # VERIFY RISK DISTRIBUTION BARS
+    # --------------------------------------------------------
+
+    assert "Risk Distribution:" in output
+    assert "High:   [##########          ] 50.0%" in output
+    assert "Medium: [#####               ] 25.0%" in output
+    assert "Low:    [#####               ] 25.0%" in output
+
 
 # ============================================================
 # TEST WRITE REPORT DATA - EMPTY SECURITY RISK SUMMARY
